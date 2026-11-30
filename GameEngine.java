@@ -1,5 +1,5 @@
 
-package edu.txst.project;
+//package edu.txst.project;
 
 /**
  * Controls player movement, coins, clues, and hidden treasure logic.

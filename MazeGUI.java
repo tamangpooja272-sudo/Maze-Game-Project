@@ -1,11 +1,11 @@
 
-package edu.txst.project;
+//package edu.txst.project;
 
-import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.io.File;
+import javax.swing.*;
 
 /**
  * Main graphical interface for the 16-Bit Maze game.
