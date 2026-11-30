@@ -4,7 +4,7 @@
 public class Board implements Cloneable {
 	static final int COLUMNS = 10;
 	static final int ROWS = 6;
-	private int[][] grid;
+	private final int[][] grid;
 	/** Counts successful moves made on this board. */
 	public StepCounter stepCounter;
 
@@ -51,12 +51,14 @@ public class Board implements Cloneable {
 	}
 
 	/**
-	 * Creates an independent board copy with a fresh step counter.
+	 * Creates an independent copy of this board.
 	 *
-	 * @return a copy of this board
+	 * The copy has its own grid and step counter, so changes made while
+	 * playing do not affect the original level.
+	 *
+	 * @return a new board with the same cell values
 	 */
-	@Override
-	public Board clone() {
+	public Board copy() {
 		Board copy = new Board();
 		for (int r = 0; r < ROWS; r++) {
 			for (int c = 0; c < COLUMNS; c++) {
@@ -64,5 +66,15 @@ public class Board implements Cloneable {
 			}
 		}
 		return copy;
+	}
+
+	/**
+	 * Creates an independent board copy with a fresh step counter.
+	 *
+	 * @return a copy of this board
+	 */
+	@Override
+	public Board clone() {
+		return copy();
 	}
 }

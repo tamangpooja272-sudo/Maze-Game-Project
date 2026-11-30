@@ -1,4 +1,3 @@
-
 import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -67,23 +66,18 @@ public class MazeGUI extends JFrame {
                 }
 
                 switch (e.getKeyCode()) {
-
                     case KeyEvent.VK_UP:
                         engine.movePlayer(-1, 0);
                         break;
-
                     case KeyEvent.VK_DOWN:
                         engine.movePlayer(1, 0);
                         break;
-
                     case KeyEvent.VK_LEFT:
                         engine.movePlayer(0, -1);
                         break;
-
                     case KeyEvent.VK_RIGHT:
                         engine.movePlayer(0, 1);
                         break;
-
                     default:
                         return;
                 }
@@ -209,7 +203,7 @@ public class MazeGUI extends JFrame {
 
             stopEscapeTimer();
 
-            currentBoard = originalBoard.clone();
+            currentBoard = originalBoard.copy();
 
             engine = new GameEngine(currentBoard);
 
@@ -249,7 +243,7 @@ public class MazeGUI extends JFrame {
 
             stopEscapeTimer();
 
-            currentBoard = originalBoard.clone();
+            currentBoard = originalBoard.copy();
 
             engine = new GameEngine(currentBoard);
 
@@ -328,9 +322,9 @@ public class MazeGUI extends JFrame {
      */
     private class InfoPanel extends JPanel {
 
-        private JLabel infoSteps;
-        private JLabel infoCoins;
-        private JLabel timerLabel;
+        private final JLabel infoSteps;
+        private final JLabel infoCoins;
+        private final JLabel timerLabel;
 
         /**
          * Creates the information panel.
@@ -437,34 +431,26 @@ public class MazeGUI extends JFrame {
          * @param y vertical position
          */
         private void drawTile(Graphics g, int type, int x, int y) {
-
             switch (type) {
-
                 case 0:
                     g.setColor(Color.LIGHT_GRAY);
                     break;
-
                 case 1:
                     g.setColor(Color.DARK_GRAY);
                     break;
-
                 case 2:
                 case 3:
                     g.setColor(Color.YELLOW);
                     break;
-
                 case 5:
                     g.setColor(Color.MAGENTA);
                     break;
-
                 case 6:
                     g.setColor(Color.BLUE);
                     break;
-
                 case 7:
                     g.setColor(new Color(184, 134, 11));
                     break;
-
                 default:
                     g.setColor(Color.BLACK);
                     break;
