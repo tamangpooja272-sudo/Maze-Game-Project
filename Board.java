@@ -1,16 +1,9 @@
 //package edu.txst.project;
-/*
- * HOW TO COMPILE AND RUN (from the folder that contains these .java files):
- *
- *   Compile:  javac -d out *.java
- *   Run:      java -cp out edu.txst.project.MazeGUI
- *
- * Then choose Game > Open and select level1.csv, level2.csv or level3.csv.
- */
+
 public class Board implements Cloneable {
 	private final int COLUMNS = 10;
 	private final int ROWS = 6;
-	private Integer[][] grid;
+	private final Integer[][] grid;
 	public StepCounter stepCounter;
 
 	public Board() {
@@ -35,9 +28,16 @@ public class Board implements Cloneable {
 		}
 		return -1; // Return -1 or throw exception for out of bounds
 	}
-
-	@Override
-	public Board clone() {
+	/**
+	 * Creates an independent copy of this board.
+	 *
+	 * The copy has its own grid and its own step counter, so changes made
+	 * to the copy (for example while playing) do not affect the original.
+	 * This is how the game restarts a level without reloading the CSV file.
+	 *
+	 * @return a new Board with the same cell values as this one
+	 */
+	public Board copy() {
 		Board copy = new Board();
 		copy.setStepCounter();
 		for (int r = 0; r < ROWS; r++) {

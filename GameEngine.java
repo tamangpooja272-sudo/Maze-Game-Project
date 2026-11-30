@@ -6,7 +6,7 @@
  */
 public class GameEngine {
 
-    private Board board;
+    private final Board board;
 
     private int playerRow;
     private int playerCol;
@@ -119,28 +119,31 @@ public class GameEngine {
         // Level 1: Treasure in the top-right corner.
         if (treasureRow == 0 && treasureCol == 9) {
 
-            return "\"I have no wings, yet I sit above the ground.\n"
-                 + "I have no voice, yet I point toward the edge.\n"
-                 + "Seek the place where the beginning meets the end,\n"
-                 + "And where left becomes right.\"";
+            return """
+                   "I have no wings, yet I sit above the ground.
+                   I have no voice, yet I point toward the edge.
+                   Seek the place where the beginning meets the end,
+                   And where left becomes right.""";
         }
 
         // Level 2: Treasure in the lower-left area.
         if (treasureRow == 3 && treasureCol == 1) {
 
-            return "\"Where the first footsteps fade beneath the stone,\n"
-                 + "A quiet corner guards what was never shown.\n"
-                 + "Stay low, where shadows gather and paths grow thin;\n"
-                 + "Seek the side where every journey begins.\"";
+            return """
+                   "Where the first footsteps fade beneath the stone,
+                   A quiet corner guards what was never shown.
+                   Stay low, where shadows gather and paths grow thin;
+                   Seek the side where every journey begins.""";
         }
 
         // Level 3: Treasure in the middle-right area.
         if (treasureRow == 2 && treasureCol == 7) {
 
-            return "\"I am neither the dawn nor the end of the way.\n"
-                 + "I rest where the maze leans toward the setting day.\n"
-                 + "Find the heart that drifts to the right,\n"
-                 + "And uncover what hides out of sight.\"";
+            return """
+                   "I am neither the dawn nor the end of the way.
+                   I rest where the maze leans toward the setting day.
+                   Find the heart that drifts to the right,
+                   And uncover what hides out of sight.""";
         }
 
         return "The treasure is hidden somewhere in this maze. "
