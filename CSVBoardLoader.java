@@ -6,6 +6,12 @@ import java.io.IOException;
 
 public class CSVBoardLoader implements BoardLoader {
 
+	/**
+	 * Loads a level and checks that it is playable.
+	 *
+	 * @throws IllegalArgumentException with a readable message if the file
+	 *         cannot be read or is not a valid level
+	 */
 	@Override
 	public Board load(String filename) {
 		Board board = new Board();
