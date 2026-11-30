@@ -1,6 +1,4 @@
 
-//package edu.txst.project;
-
 /**
  * Controls player movement, coins, clues, and hidden treasure logic.
  */
@@ -54,9 +52,9 @@ public class GameEngine {
      */
     private void findPlayer() {
 
-        for (int r = 0; r < 6; r++) {
+        for (int r = 0; r < Board.ROWS; r++) {
 
-            for (int c = 0; c < 10; c++) {
+            for (int c = 0; c < Board.COLUMNS; c++) {
 
                 if (board.getCell(r, c) == PLAYER) {
 
@@ -73,9 +71,9 @@ public class GameEngine {
      */
     private void findExit() {
 
-        for (int r = 0; r < 6; r++) {
+        for (int r = 0; r < Board.ROWS; r++) {
 
-            for (int c = 0; c < 10; c++) {
+            for (int c = 0; c < Board.COLUMNS; c++) {
 
                 if (board.getCell(r, c) == EXIT) {
 
@@ -95,9 +93,9 @@ public class GameEngine {
         treasureRow = -1;
         treasureCol = -1;
 
-        for (int r = 0; r < 6; r++) {
+        for (int r = 0; r < Board.ROWS; r++) {
 
-            for (int c = 0; c < 10; c++) {
+            for (int c = 0; c < Board.COLUMNS; c++) {
 
                 if (board.getCell(r, c) == TREASURE) {
 
@@ -251,5 +249,14 @@ public class GameEngine {
      */
     public int getCoins() {
         return coins;
+    }
+
+    /**
+     * Calculates the current score using steps and collected coins.
+     *
+     * @return {@code (steps * -1) + (coins * 5)}
+     */
+    public int getScore() {
+        return (getSteps() * -1) + (coins * 5);
     }
 }
