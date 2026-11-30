@@ -1,14 +1,3 @@
-
-//package edu.txst.project;
-/*
- * HOW TO COMPILE AND RUN (from the folder that contains these .java files):
- *
- *   Compile:  javac -d out *.java
- *   Run:      java -cp out edu.txst.project.MazeGUI
- *
- * Then choose Game > Open and select level1.csv, level2.csv or level3.csv.
- */
-
 import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -21,20 +10,31 @@ import javax.swing.*;
  */
 public class MazeGUI extends JFrame {
 
+    /** Original maze used when the current level is reset. */
     private Board originalBoard;
+    /** Mutable board currently shown in the maze panel. */
     private Board currentBoard;
+    /** Current level's movement and collection state. */
     private GameEngine engine;
 
+    /** Panel that draws the active maze. */
     private GamePanel gamePanel;
+    /** Panel that displays steps, coins, and remaining time. */
     private InfoPanel infoPanel;
 
+    /** Menu item used to restart the loaded level. */
     private JMenuItem resetItem;
+    /** Countdown timer started after the treasure is found. */
     private Timer escapeTimer;
 
+    /** Seconds remaining in the escape countdown. */
     private int timeLeft = 10;
 
+    /** Prevents showing the clue dialog more than once per level. */
     private boolean clueMessageShown;
+    /** Prevents showing the treasure dialog more than once per level. */
     private boolean treasureMessageShown;
+    /** Indicates that the current level has ended. */
     private boolean gameOver;
 
     /**
@@ -66,12 +66,20 @@ public class MazeGUI extends JFrame {
                 }
 
                 switch (e.getKeyCode()) {
-
-                    case KeyEvent.VK_UP -> engine.movePlayer(-1, 0);
-                    case KeyEvent.VK_DOWN -> engine.movePlayer(1, 0);
-                    case KeyEvent.VK_LEFT -> engine.movePlayer(0, -1);
-                    case KeyEvent.VK_RIGHT -> engine.movePlayer(0, 1);
-                    default -> { return; }
+                    case KeyEvent.VK_UP:
+                        engine.movePlayer(-1, 0);
+                        break;
+                    case KeyEvent.VK_DOWN:
+                        engine.movePlayer(1, 0);
+                        break;
+                    case KeyEvent.VK_LEFT:
+                        engine.movePlayer(0, -1);
+                        break;
+                    case KeyEvent.VK_RIGHT:
+                        engine.movePlayer(0, 1);
+                        break;
+                    default:
+                        return;
                 }
 
                 gamePanel.repaint();
@@ -101,11 +109,8 @@ public class MazeGUI extends JFrame {
 
                     JOptionPane.showMessageDialog(
                         MazeGUI.this,
-                        """
-                        You found the hidden treasure!
-
-                        Now escape! You have 10 seconds!
-                        """,
+                        "You found the hidden treasure!\n\n"
+                        + "Now escape! You have 10 seconds!",
                         "Treasure Found",
                         JOptionPane.INFORMATION_MESSAGE
                     );
@@ -120,17 +125,14 @@ public class MazeGUI extends JFrame {
 
                         stopEscapeTimer();
 
-                        int score = (engine.getSteps() * -1)
-                                  + (engine.getCoins() * 5);
+                        int score = engine.getScore();
 
                         gameOver = true;
 
                         JOptionPane.showMessageDialog(
                             MazeGUI.this,
-                            """
-                            Congratulations! You escaped!
-                            Your score: %d points
-                            """.formatted(score),
+                            "Congratulations! You escaped!\n"
+                            + "Your score: " + score + " points",
                             "Level Complete",
                             JOptionPane.INFORMATION_MESSAGE
                         );
@@ -182,14 +184,24 @@ public class MazeGUI extends JFrame {
 
         if (result == JFileChooser.APPROVE_OPTION) {
 
-            stopEscapeTimer();
-
             File selectedFile = fileChooser.getSelectedFile();
 
             CSVBoardLoader loader = new CSVBoardLoader();
 
-            originalBoard =
-                loader.load(selectedFile.getAbsolutePath());
+            try {
+                originalBoard =
+                    loader.load(selectedFile.getAbsolutePath());
+            } catch (IllegalArgumentException error) {
+                JOptionPane.showMessageDialog(
+                    this,
+                    error.getMessage(),
+                    "Invalid Maze File",
+                    JOptionPane.ERROR_MESSAGE
+                );
+                return;
+            }
+
+            stopEscapeTimer();
 
             currentBoard = originalBoard.copy();
 
@@ -389,9 +401,9 @@ public class MazeGUI extends JFrame {
                 return;
             }
 
-            for (int r = 0; r < 6; r++) {
+            for (int r = 0; r < Board.ROWS; r++) {
 
-                for (int c = 0; c < 10; c++) {
+                for (int c = 0; c < Board.COLUMNS; c++) {
 
                     int cell = board.getCell(r, c);
 
@@ -419,15 +431,29 @@ public class MazeGUI extends JFrame {
          * @param y vertical position
          */
         private void drawTile(Graphics g, int type, int x, int y) {
-
             switch (type) {
-                case 0 -> g.setColor(Color.LIGHT_GRAY);
-                case 1 -> g.setColor(Color.DARK_GRAY);
-                case 2, 3 -> g.setColor(Color.YELLOW);
-                case 5 -> g.setColor(Color.MAGENTA);
-                case 6 -> g.setColor(Color.BLUE);
-                case 7 -> g.setColor(new Color(184, 134, 11));
-                default -> g.setColor(Color.BLACK);
+                case 0:
+                    g.setColor(Color.LIGHT_GRAY);
+                    break;
+                case 1:
+                    g.setColor(Color.DARK_GRAY);
+                    break;
+                case 2:
+                case 3:
+                    g.setColor(Color.YELLOW);
+                    break;
+                case 5:
+                    g.setColor(Color.MAGENTA);
+                    break;
+                case 6:
+                    g.setColor(Color.BLUE);
+                    break;
+                case 7:
+                    g.setColor(new Color(184, 134, 11));
+                    break;
+                default:
+                    g.setColor(Color.BLACK);
+                    break;
             }
 
             g.fillRect(x, y, TILE_SIZE, TILE_SIZE);

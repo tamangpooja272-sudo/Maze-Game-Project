@@ -1,63 +1,56 @@
 MAZE GAME PROJECT
 
-**Project Description**
+This Java Swing game lets a player explore a maze, collect coins, find a clue,
+solve a level-specific riddle, discover hidden treasure, and reach the exit.
 
-This project is a maze game created using Java. The player moves through the maze, collects coins, finds a clue, discovers hidden treasure, and reaches the exit.
+REQUIREMENTS
 
-**How to Run the Game**
+- Java Development Kit (JDK) 11 or later
+- Run commands from the repository root
 
-1. Open the project folder in VS Code.
-2. Open the terminal in the project folder.
-3. Compile the Java files using:
+COMPILE AND RUN
 
-   `javac -d . edu/txst/project/*.java`
+    mkdir -p build
+    javac -d build *.java
+    java -cp build MazeGUI
 
-4. Run the game using:
+In the game, choose Game > Open and select level1.csv, level2.csv, or
+level3.csv from the repository root. Move with the arrow keys. Collect the
+clue, find the treasure, then reach the exit before the 10-second countdown
+expires. Choose Game > Reset to restart the loaded level.
 
-   `java -cp . edu.txst.project.MazeGUI`
+SCORING
 
-5. Click **Game → Open** to select a maze level.
-6. Use the arrow keys to move the player.
+    Score = (steps * -1) + (coins * 5)
 
-**Game Features**
+Each successful move costs one point; each collected coin adds five points.
 
-- The player can move through the maze using the arrow keys.
-- The player can collect coins to earn extra points.
-- Each level has a different riddle.
-- The player must find the clue and discover the hidden treasure.
-- After finding the treasure, a 10-second timer starts.
-- The player must reach the exit before the timer runs out.
-- The game displays the final score when the player wins.
+AUTOMATED TESTS
 
-**Scoring System**
+    mkdir -p build
+    javac -d build *.java tests/MazeGameTests.java
+    java -cp build MazeGameTests
 
-The score is calculated using this formula:
+The dependency-free suite checks movement, walls and boundaries, counters,
+clue/treasure order, winning, scoring, reset behavior, CSV validation, and
+ordered solvability of all three levels. GUI dialogs and countdown timing
+require manual checks; see TESTING.md.
 
-Score = (Steps × -1) + (Coins × 5)
+JAVADOC
 
-- Each step decreases the score by 1 point.
-- Each coin adds 5 points.
+Generate the HTML documentation from the repository root:
 
-**How to Test the Game**
+    javadoc -d javadoc *.java
 
-1. Open each maze level.
-2. Move the player using the arrow keys.
-3. Collect coins and find the clue.
-4. Read the riddle and find the hidden treasure.
-5. Reach the exit before the timer reaches zero.
-6. Try reaching the exit without finding the treasure to test the losing condition.
-7. Try resetting the game.
+Open javadoc/index.html.
 
-**Project Files**
+PROJECT FILES
 
-- `MazeGUI.java` – Displays the game window and handles user interaction.
-- `GameEngine.java` – Controls the game rules, movement, coins, treasure, and scoring.
-- `Board.java` – Stores the maze layout.
-- `CSVBoardLoader.java` – Loads maze levels from CSV files.
-- `StepCounter.java` – Keeps track of the player's steps.
-- `levels/` – Contains the maze level CSV files.
-- `javadoc/` – Contains the generated Java documentation.
-
-**Unique Feature**
-
-The game includes a treasure hunt feature. Each level has a different riddle that gives the player a clue about the hidden treasure. After finding the treasure, the player has only 10 seconds to reach the exit.
+- MazeGUI.java: Swing interface, keyboard input, countdown, and dialogs.
+- GameEngine.java: movement, collection, win, and score rules.
+- Board.java: fixed 6-by-10 maze grid and step counter.
+- BoardLoader.java and CSVBoardLoader.java: maze loading and validation.
+- StepCounter.java: successful movement counter.
+- level1.csv, level2.csv, level3.csv: levels in the repository root.
+- tests/MazeGameTests.java: dependency-free automated regression tests.
+- javadoc/: generated HTML Javadoc output.

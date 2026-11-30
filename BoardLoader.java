@@ -1,12 +1,13 @@
-//package edu.txst.project;
-/*
- * HOW TO COMPILE AND RUN (from the folder that contains these .java files):
- *
- *   Compile:  javac -d out *.java
- *   Run:      java -cp out edu.txst.project.MazeGUI
- *
- * Then choose Game > Open and select level1.csv, level2.csv or level3.csv.
+/**
+ * Loads a maze board from a file.
  */
 public interface BoardLoader {
+	/**
+	 * Loads and validates a maze level.
+	 *
+	 * @param filename path to the maze file
+	 * @return the loaded board
+	 * @throws IllegalArgumentException if the file cannot be loaded or is invalid
+	 */
 	Board load(String filename);
 }

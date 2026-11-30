@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html","k":"18"},{"p":"<Unnamed>","l":"Board"},{"p":"<Unnamed>","l":"BoardLoader","k":"10"},{"p":"<Unnamed>","l":"CSVBoardLoader"},{"p":"<Unnamed>","l":"GameEngine"},{"p":"<Unnamed>","l":"MazeGUI"},{"p":"<Unnamed>","l":"StepCounter"}];updateSearchResults();
